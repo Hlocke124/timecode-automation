@@ -12,7 +12,7 @@ from openpyxl.drawing.image import Image
 myclient = pymongo.MongoClient("mongodb://localhost:27017/")
 
 #Create DB
-mydb = myclient["mydatabase2"]
+mydb = myclient["timecode_automation"]
 
 #Create collections
 baselight = mydb["Folder/Frames"]
