@@ -13,7 +13,7 @@
 - MongoDB
 - PyMongo
 - Argparse
-- Ffmpeg
+- FFmpeg
 - Vimeo
 - CSV
 - Excel
