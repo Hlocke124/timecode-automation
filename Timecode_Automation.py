@@ -12,7 +12,7 @@ from openpyxl.drawing.image import Image
 myclient = pymongo.MongoClient("mongodb://localhost:27017/")
 
 #Create DB
-mydb = myclient["timecode_automation"]
+mydb = myclient["mydatabase2"]
 
 #Create collections
 baselight = mydb["Folder/Frames"]
@@ -298,16 +298,15 @@ if args.process:
             #call renderShot method
             renderShot(in_file, start_frame, end_frame, fps, output, folder, path)
             
-            # Changes the thumbnail of the first two Vimeo videos
-            if args.upload:
-                uri = vimeoUpload(output)
+            # Uploads to Vimeo and changes the thumbnail of the first two Vimeo videos 
+            uri = vimeoUpload(output)
 
-                # Add images to directory
-                if i == 1:
-                    replaceThumbnail(uri, "Special_guest_1.jpg")
+            # Add images to directory
+            if i == 1:
+                replaceThumbnail(uri, "Special_guest_1.jpg")
 
-                if i == 2:
-                    replaceThumbnail(uri, "Special_guest_2.jpg")
+            if i == 2:
+                replaceThumbnail(uri, "Special_guest_2.jpg")
     
     if args.output:
         wb = openpyxl.Workbook()
@@ -356,9 +355,10 @@ if args.process:
 
         wb.save(args.output)
 
-# Exports rendered shots to Vimeo
+# Exports rendered shots to CSV
 if args.vimeoexport:
     vimeoCSV()
+
 
 
 
